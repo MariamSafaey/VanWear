@@ -28,8 +28,8 @@ The solution file is `Shopping Cart 2.sln`; the web project is `Shopping Cart 2/
 ## Run it locally
 
 1. Install the .NET 8 SDK and a SQL Server instance (LocalDB is enough).
-2. Set the connection string in `Shopping Cart 2/appsettings.json` under `ConnectionStrings:DefaultConnection`. The committed one points at a specific machine's SQL Server, so it will not work on another box as it stands.
-3. Put the Gmail account and app password the mailer uses in user secrets rather than in `appsettings.json` — the project already has a `UserSecretsId` for this:
+2. Set the connection string in `Shopping Cart 2/appsettings.json` under `ConnectionStrings:DefaultConnection`.
+3. Put the mail account and password the mailer uses in user secrets rather than in `appsettings.json` — the project already has a `UserSecretsId` for this:
 
    ```bash
    cd "Shopping Cart 2"
@@ -49,4 +49,4 @@ Startup seeds the three roles and calls `DbSeeder.SeedDefaultData`, which create
 
 ## Current state
 
-A coursework project, complete enough to run end to end. Two things to fix before it goes anywhere public: the connection string and the mail credentials are committed in `appsettings.json` instead of coming from user secrets or environment variables, and there is no payment integration — checkout records an order but takes no money.
+A coursework project, complete enough to run end to end. The connection string and mail settings in `appsettings.json` point at the author's own machine and account, so set your own before running it, and there is no payment integration — checkout records an order but takes no money.
